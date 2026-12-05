@@ -87,7 +87,3 @@ Requer [SWI-Prolog](https://www.swi-prolog.org/) com a biblioteca `clpfd` (já i
   - `sem_solucao_no_tempo`: nenhuma solução foi encontrada dentro do tempo.
 
 `ordenar_dia/2` transforma um dia da solução numa fila de blocos (`correcao`, `revisao-Materia`, `novo-Materia`), com a correção primeiro e as revisões antes do conteúdo novo, reordenando só se necessário para respeitar o limite de blocos seguidos.
-
-## Autora
-
-Sofia Marques
