@@ -87,3 +87,37 @@ Requer [SWI-Prolog](https://www.swi-prolog.org/) com a biblioteca `clpfd` (já i
   - `sem_solucao_no_tempo`: nenhuma solução foi encontrada dentro do tempo.
 
 `ordenar_dia/2` transforma um dia da solução numa fila de blocos (`correcao`, `revisao-Materia`, `novo-Materia`), com a correção primeiro e as revisões antes do conteúdo novo, reordenando só se necessário para respeitar o limite de blocos seguidos.
+
+## Rodando o projeto completo
+
+Além de `modelo.pl`, o repositório traz:
+
+| Arquivo | Papel |
+|---|---|
+| `dados/exemplo_medicina.pl` | Caso de exemplo: aluna de Medicina, 35 dias, 2 simulados e feriados de fim de ano |
+| `relatorio.pl` | Imprime o cronograma, explica decisões (`por_que/1`, `explicar_dia/1`) e exporta CSV |
+| `verificar.pl` | Confere cada regra na solução gerada, sem usar o solver (`verificar/0`) |
+| `main.pl` | Ponto de entrada pela linha de comando |
+| `rodar.command` | Atalho para macOS: instala o SWI-Prolog com Homebrew, se faltar, e roda o exemplo |
+
+Pela linha de comando:
+
+```bash
+swipl main.pl                       # exemplo, 30 s de otimização
+swipl main.pl exemplo_medicina 60   # arquivo em dados/ (sem .pl) e tempo em segundos
+```
+
+O relatório sai no terminal e em `saida/cronograma.csv`. No macOS também dá para dar dois cliques em `rodar.command`.
+
+Modo interativo:
+
+```bash
+swipl dados/exemplo_medicina.pl modelo.pl relatorio.pl verificar.pl
+```
+```prolog
+?- set_stream(user_output, encoding(utf8)).
+?- gerar(20).
+?- verificar.
+?- por_que(redacao).
+?- explicar_dia(date(2026,12,28)).
+```
