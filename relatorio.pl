@@ -3,7 +3,7 @@
 %  relatorio.pl — gera, imprime, explica e exporta o cronograma
 %    ?- gerar(30).            % otimiza por até 30 s e imprime
 %    ?- por_que(redacao).     % explica a decisão para uma matéria
-%    ?- explicar_dia(date(2026,12,14)).
+%    ?- explicar_dia(date(2027,2,2)).
 % =====================================================================
 
 :- use_module(library(lists)).

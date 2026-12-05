@@ -98,7 +98,7 @@ Além de `modelo.pl`, o repositório traz:
 
 | Arquivo | Papel |
 |---|---|
-| `dados/exemplo_medicina.pl` | Caso de exemplo: aluna de Medicina, 35 dias, 2 simulados e feriados de fim de ano |
+| `dados/joao_direito.pl` | Caso de exemplo: aluno de Direito, 4 semanas, 1 simulado (domingo) e 1 dia indisponível |
 | `relatorio.pl` | Imprime o cronograma, explica decisões (`por_que/1`, `explicar_dia/1`) e exporta CSV |
 | `verificar.pl` | Confere cada regra na solução gerada, sem usar o solver (`verificar/0`) |
 | `main.pl` | Ponto de entrada pela linha de comando |
@@ -108,7 +108,7 @@ Pela linha de comando:
 
 ```bash
 swipl main.pl                       # exemplo, 30 s de otimização
-swipl main.pl exemplo_medicina 60   # arquivo em dados/ (sem .pl) e tempo em segundos
+swipl main.pl joao_direito 60   # arquivo em dados/ (sem .pl) e tempo em segundos
 ```
 
 O relatório sai no terminal e em `saida/cronograma.csv`. No macOS também dá para dar dois cliques em `rodar.command`.
@@ -116,12 +116,12 @@ O relatório sai no terminal e em `saida/cronograma.csv`. No macOS também dá p
 Modo interativo:
 
 ```bash
-swipl dados/exemplo_medicina.pl modelo.pl relatorio.pl verificar.pl
+swipl dados/joao_direito.pl modelo.pl relatorio.pl verificar.pl
 ```
 ```prolog
 ?- set_stream(user_output, encoding(utf8)).
 ?- gerar(20).
 ?- verificar.
 ?- por_que(redacao).
-?- explicar_dia(date(2026,12,28)).
+?- explicar_dia(date(2027,2,2)).
 ```

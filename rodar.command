@@ -12,7 +12,7 @@ if ! command -v swipl >/dev/null; then
   fi
 fi
 echo ">> $(swipl --version)"
-swipl main.pl exemplo_medicina 10
+swipl main.pl joao_direito 10
 echo
 echo ">> Pronto. Para o modo interativo:"
-echo "   swipl dados/exemplo_medicina.pl modelo.pl relatorio.pl verificar.pl"
+echo "   swipl dados/joao_direito.pl modelo.pl relatorio.pl verificar.pl"
