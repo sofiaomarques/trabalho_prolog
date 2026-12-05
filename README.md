@@ -31,6 +31,7 @@ O modelo espera que os seguintes fatos sejam definidos num arquivo de dados carr
 
 | Fato | Significado |
 |---|---|
+| `aluno(Nome, Curso)` | Opcional: nome e curso que aparecem no cabeçalho do relatório |
 | `inicio(date(A, M, D))` | Data do primeiro dia do cronograma |
 | `horizonte(H)` | Quantidade de dias do cronograma |
 | `disponibilidade(DiaSemana, Blocos)` | Blocos de estudo por dia da semana (1 = segunda … 7 = domingo); `0` indica descanso |
@@ -41,6 +42,9 @@ O modelo espera que os seguintes fatos sejam definidos num arquivo de dados carr
 Exemplo de arquivo de dados:
 
 ```prolog
+:- encoding(utf8).
+
+aluno('Ana', 'Medicina').
 inicio(date(2026, 3, 2)).
 horizonte(28).
 

@@ -9,8 +9,10 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 
+:- dynamic aluno/2.
+
 gerar(Segundos) :-
-    aluno(Nome, Curso),
+    ( aluno(Nome, Curso) -> true ; Nome = 'Aluno', Curso = 'curso não informado' ),
     format("~nGerando cronograma para ~w (~w)...~n", [Nome, Curso]),
     otimizar(Segundos, Sol, Custo, Status),
     (   Status == inviavel
@@ -182,6 +184,8 @@ explicar_dia(Data) :-
 
 % -------------------------------- CSV --------------------------------
 exportar_csv(Sol, Arquivo) :-
+    file_directory_name(Arquivo, Pasta),
+    make_directory_path(Pasta),
     setup_call_cleanup(
         open(Arquivo, write, S, [encoding(utf8)]),
         ( format(S, "data;dia_semana;ordem;materia;tipo;detalhe~n", []),
